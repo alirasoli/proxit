@@ -6,7 +6,8 @@ talks to it over a local Unix socket and never needs root itself.
 
 ## Requirements
 
-- macOS 14 (Sonoma) or newer, Apple silicon or Intel.
+- macOS 14 (Sonoma) or newer. The release package is built for Apple silicon;
+  Intel Macs can build from source (see the end of this guide).
 - An administrator password for the one-time daemon install.
 - A SOCKS5 proxy, local or remote. The default config points at
   `socks5://127.0.0.1:10808`.
