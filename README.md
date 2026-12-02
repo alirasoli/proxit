@@ -14,6 +14,8 @@ notarization. Rust data plane, SwiftUI interface.
 Download the `.pkg` from the latest release and follow [INSTALL.md](INSTALL.md).
 The package installs the app in `/Applications` and registers the root daemon.
 The build is ad-hoc signed and not notarized; the guide covers Gatekeeper.
+Release binaries are built for Apple silicon; Intel Macs can build from source
+with the commands below.
 
 <p align="center">
   <img src="docs/overview.png" width="880" alt="Proxit overview">
@@ -60,7 +62,7 @@ Key properties:
 
 ## Requirements
 
-- macOS 14 or newer.
+- macOS 14 or newer (the release package is Apple silicon).
 - Rust toolchain and the Swift toolchain (Command Line Tools is enough; the UI
   is SwiftUI, so no Xcode is required).
 - Root for the daemon (the installer sets up a LaunchDaemon).
