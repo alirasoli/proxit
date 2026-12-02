@@ -1,0 +1,63 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Build app and installer
+        env:
+          VERSION: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || '0.0.0-dev' }}
+        run: |
+          VERSION="${VERSION#v}"
+          PROXIT_VERSION="$VERSION" ./install/build-release.sh
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: Proxit
+          path: |
+            dist/Proxit-*.pkg
+            dist/Proxit-*.zip
+            dist/SHA256SUMS
+
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/Proxit-*.pkg
+            dist/Proxit-*.zip
+            dist/SHA256SUMS
+          generate_release_notes: true
+          body: |
+            Proxit routes selected apps and domains through your SOCKS5 proxy on macOS.
+
+            **Install (recommended):**
+            1. Download `Proxit-<version>.pkg`.
+            2. Right-click the package and choose **Open** (the build is not notarized).
+            3. Follow the installer, then open **Proxit** from Applications.
+
+            The package installs the app in `/Applications` and registers the root daemon
+            (`com.ayport.proxit.core`). It starts idle: add your SOCKS5 proxy, add rules, then
+            turn routing on.
+
+            **Manual install:** download the `.zip`, move `Proxit.app` to `/Applications`, then run
+            `sudo /Applications/Proxit.app/Contents/Resources/install-daemon.sh`.
+
+            **Unsigned build:** this release is ad-hoc signed, not notarized. macOS may ask you to
+            confirm the first launch. See `INSTALL.md` in the repository for details.
+
+            Verify downloads with `SHA256SUMS`.
