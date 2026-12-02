@@ -162,7 +162,9 @@ final class ProxitClient {
             request["id"] = id
             request["method"] = method
             self.pendingLock.lock()
-            self.pending[id] = completion
+            self.pending[id] = { data, error in
+                DispatchQueue.main.async { completion(data, error) }
+            }
             self.pendingLock.unlock()
             self.sendRaw(request, to: self.requestFD)
         }
