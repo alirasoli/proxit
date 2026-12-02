@@ -7,9 +7,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMe
     private var statusItem: NSStatusItem!
     private var model: AppModel!
     private var cancellables: Set<AnyCancellable> = []
+    var initialSection: Section?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         model = AppModel()
+        if let initialSection {
+            model.section = initialSection
+        }
         buildMenu()
         buildWindow()
         buildStatusItem()
