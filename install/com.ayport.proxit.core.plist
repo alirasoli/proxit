@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.ayport.proxit.core</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/Applications/Proxit.app/Contents/MacOS/proxit-core</string>
+        <string>--socket</string>
+        <string>/var/run/com.ayport.proxit.sock</string>
+        <string>--log-level</string>
+        <string>info</string>
+    </array>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>ThrottleInterval</key>
+    <integer>2</integer>
+    <key>ProcessType</key>
+    <string>Interactive</string>
+    <key>StandardOutPath</key>
+    <string>/var/log/proxit.log</string>
+    <key>StandardErrorPath</key>
+    <string>/var/log/proxit.log</string>
+</dict>
+</plist>
