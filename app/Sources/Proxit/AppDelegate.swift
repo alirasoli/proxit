@@ -42,7 +42,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMe
         window.titlebarAppearsTransparent = true
         window.isMovableByWindowBackground = true
         window.hidesOnDeactivate = false
-        window.collectionBehavior = [.canJoinAllSpaces]
         window.backgroundColor = .clear
         window.isOpaque = false
         window.minSize = NSSize(width: 940, height: 640)
