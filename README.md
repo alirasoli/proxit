@@ -2,6 +2,7 @@
 
 [![Coded with Claude Code](https://vibecoded.fyi/badges/flat/agents/claude-code.svg)](https://vibecoded.fyi/)
 [![Proudly Vibe Coded - Neon Flame](https://vibecoded.fyi/badges/flat/main/proudly-vibe-coded-neon-flame.svg)](https://vibecoded.fyi/)
+[![Built with DeepSeek](https://vibecoded.fyi/badges/flat/llms/deepseek.svg)](https://vibecoded.fyi/)
 
 Per-app and per-domain routing through a SOCKS5 proxy on macOS, with a menu-bar
 app and a small root daemon. Matched traffic is relayed through your proxy;
